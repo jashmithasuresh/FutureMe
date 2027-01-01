@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FutureMe - Find Your Future</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0f0f1e;display:flex;justify-content:center}
+.phone{width:390px;min-height:850px;background:#0f0f1e;color:#fff;padding-bottom:40px}
+.top{padding:18px 20px;display:flex;justify-content:space-between}
+.logo{font-size:20px;font-weight:bold;font-family:Georgia}
+.badge{background:#ffd166;color:#333;font-size:11px;padding:6px 10px;border-radius:20px;font-weight:bold}
+h1{font-size:30px;padding:10px 20px;font-family:Georgia;line-height:1.2}
+.sub{padding:0 20px 15px;color:#aaa;font-size:13px;line-height:1.5}
+.start-btn{margin:10px 20px;background:linear-gradient(90deg,#ff6b9d,#ffa26b);border:none;width:calc(100% - 40px);padding:16px;border-radius:16px;font-weight:bold;font-size:16px;cursor:pointer;color:#fff}
+.cards{padding:10px 20px;display:flex;flex-direction:column;gap:12px}
+.card{background:#1e1e35;padding:16px;border-radius:16px;display:flex;gap:12px;align-items:center}
+.card span{font-size:32px}.card b{font-size:15px}.card p{font-size:12px;color:#aaa;margin-top:3px}
+.qpage{display:none;padding:25px 22px}
+.qpage h2{font-size:24px;font-family:Georgia}
+.q{margin-top:22px;background:#1e1e35;padding:16px;border-radius:16px}
+.q b{font-size:15px}
+.opt{display:block;width:100%;margin-top:10px;background:#fff;color:#222;border:none;padding:13px;border-radius:12px;text-align:left;cursor:pointer;font-size:14px}
+.opt.selected{background:#ffd166}
+.next{margin-top:22px;background:#ff6b9d;color:#fff;border:none;width:100%;padding:15px;border-radius:14px;font-weight:bold;font-size:15px;cursor:pointer}
+.resultPage{display:none;padding:30px 22px;text-align:center;background:#1a0f2e;min-height:850px}
+.resultEmoji{font-size:70px}.resultPage h2{font-size:28px;font-family:Georgia;margin-top:10px}
+.tag{display:inline-block;background:#ffd166;color:#222;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:bold;margin:10px 4px}
+.careerBox{background:#fff;color:#222;border-radius:16px;padding:16px;margin-top:14px;text-align:left}
+.careerBox b{font-size:16px}.careerBox p{font-size:13px;color:#555;margin-top:5px;line-height:1.5}
+.improveBox{background:#fff3cd;color:#222;border-radius:16px;padding:16px;margin-top:14px;text-align:left}
+.improveBox b{font-size:16px}.improveBox p{font-size:13px;color:#555;margin-top:5px;line-height:1.6}
+.back{background:#333;color:#fff;border:none;padding:12px 20px;border-radius:20px;margin-top:20px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="phone" id="home">
+<div class="top"><div class="logo">🚀 FutureMe</div><div class="badge">✨ FREE QUIZ</div></div>
+<h1>What will<br>you become<br>in the future? 🤔</h1>
+<p class="sub">Answer 3 fun questions and discover your future career + how to improve your skills!</p>
+<button class="start-btn" onclick="openQuiz()">🎲 Start Quiz!</button>
+<div class="cards">
+<div class="card"><span>🎨</span><div><b>Creative Careers</b><p>Artist, Designer, Creator</p></div></div>
+<div class="card"><span>🔬</span><div><b>Science & Doctor</b><p>Doctor, Scientist, Vet</p></div></div>
+<div class="card"><span>💻</span><div><b>Tech & Coding</b><p>Coder, App Maker, AI Expert</p></div></div>
+<div class="card"><span>❤️</span><div><b>Helping People</b><p>Teacher, Nurse, Counsellor</p></div></div>
+<div class="card"><span>💼</span><div><b>Business Boss</b><p>CEO, Entrepreneur, Lawyer</p></div></div>
+</div>
+</div>
+<div class="phone qpage" id="quizPage">
+<h2>🎲 FutureMe Quiz</h2>
+<p style="color:#aaa;font-size:13px;margin-top:6px">Answer honestly, there are no wrong answers!</p>
+<div class="q"><b>1. What do you love doing in your free time?</b>
+<button class="opt" onclick="pick(this,'creative')">🎨 Drawing / Making videos</button>
+<button class="opt" onclick="pick(this,'science')">🔬 Experiments / Learning about animals</button>
+<button class="opt" onclick="pick(this,'tech')">🎮 Gaming / Exploring phones & apps</button>
+<button class="opt" onclick="pick(this,'helping')">❤️ Helping my friends</button>
+<button class="opt" onclick="pick(this,'business')">💰 Thinking of business ideas</button>
+</div>
+<div class="q"><b>2. What is your favourite subject at school?</b>
+<button class="opt" onclick="pick(this,'creative')">🎨 Art / English / Music</button>
+<button class="opt" onclick="pick(this,'science')">🔬 Science / Maths / Biology</button>
+<button class="opt" onclick="pick(this,'tech')">💻 Computer / Maths</button>
+<button class="opt" onclick="pick(this,'helping')">📚 History / Social Studies</button>
+<button class="opt" onclick="pick(this,'business')">📊 Maths / Economics</button>
+</div>
+<div class="q"><b>3. If you got a superpower?</b>
+<button class="opt" onclick="pick(this,'creative')">✨ Create anything you imagine</button>
+<button class="opt" onclick="pick(this,'science')">🧪 Cure any disease</button>
+<button class="opt" onclick="pick(this,'tech')">🤖 Control robots</button>
+<button class="opt" onclick="pick(this,'helping')">💖 Understand everyone's feelings</button>
+<button class="opt" onclick="pick(this,'business')">💎 Turn anything into gold</button>
+</div>
+<button class="next" onclick="finishQuiz()">✨ Show My Future!</button>
+<button class="back" onclick="showHome()">← Back</button>
+</div>
+<div class="phone resultPage" id="resultPage">
+<div class="resultEmoji" id="rEmoji">🎨</div>
+<h2 id="rTitle"></h2>
+<p id="rDesc" style="color:#ccc;font-size:14px;line-height:1.6;margin-top:8px"></p>
+<div id="rTags"></div>
+<div id="rCareers"></div>
+<div id="rImprove"></div>
+<button class="next" onclick="showHome()">🔁 Retake Quiz</button>
+</div>
+<script>
+let scores={};
+function showHome(){document.getElementById('home').style.display='block';document.getElementById('quizPage').style.display='none';document.getElementById('resultPage').style.display='none'}
+function openQuiz(){document.getElementById('home').style.display='none';document.getElementById('quizPage').style.display='block';scores={};document.querySelectorAll('.opt').forEach(o=>o.classList.remove('selected'))}
+function pick(btn,type){let p=btn.parentElement;p.querySelectorAll('.opt').forEach(o=>o.classList.remove('selected'));btn.classList.add('selected');scores[p.querySelector('b').innerText]=type}
+function finishQuiz(){
+  let vals=Object.values(scores);
+  if(vals.length<3){alert('Please answer all 3 questions!');return;}
+  let count={};vals.forEach(v=>count[v]=(count[v]||0)+1);
+  let top=vals.sort((a,b)=>count[b]-count[a])[0];
+  let map={
+    creative:{emoji:'🎨',title:'You are a Creative Star!',desc:'You have an amazing imagination! You were born to create new things.',tags:['Imaginative','Fun','Artistic'],careers:[['🎮 Game Designer','You will design games, characters and new worlds!'],['🎨 Artist / Designer','You will create magic with colours and design!'],['🎬 Creator','You will entertain millions with your videos and stories!']],improve:'<b>🌱 How to Improve</b><p>✅ Draw for 10 minutes every day<br>✅ Make one small video and show it to your friends<br>✅ Finish one project before starting a new one!</p>'},
+    science:{emoji:'🔬',title:'You are a Science Genius!',desc:'You love asking why and how. You will solve the mysteries of the world!',tags:['Curious','Smart','Explorer'],careers:[['👩‍⚕️ Doctor','You will cure people and save lives!'],['🔬 Scientist','You will make new discoveries and medicines!'],['🐶 Vet Doctor','You will take care of animals!']],improve:'<b>🌱 How to Improve</b><p>✅ Learn 1 new science fact every day<br>✅ Solve 1 maths puzzle every day<br>✅ Use flashcards to improve your memory!</p>'},
+    tech:{emoji:'💻',title:'You are a Tech Wizard!',desc:'Computers, games and apps do not scare you. You will build the future!',tags:['Logical','Genius','Future-ready'],careers:[['💻 App Developer','You will create apps like FutureMe!'],['🤖 AI Expert','You will work with robots and AI!'],['🎮 Game Coder','You will code games for everyone to play!']],improve:'<b>🌱 How to Improve</b><p>✅ Practise coding for 15 minutes every day<br>✅ Finish one small project and show it to someone<br>✅ Practise explaining your ideas in a video!</p>'},
+    helping:{emoji:'❤️',title:'You are a Heart Hero!',desc:'You love helping others. You are a super kind person!',tags:['Kind','Caring','Leader'],careers:[['👩‍🏫 Teacher','You will change the future of kids!'],['🩺 Nurse','You will care for patients with love!'],['💬 Counsellor','You will help people with their problems!']],improve:'<b>🌱 How to Improve</b><p>✅ Help one person every day<br>✅ Practise listening to your friends fully<br>✅ Ask 1 question in class to build confidence!</p>'},
+    business:{emoji:'💼',title:'You are a Future Boss!',desc:'You love ideas, money and planning. You will start your own company!',tags:['Confident','Leader','Smart'],careers:[['🚀 Entrepreneur','You will start your own business!'],['⚖️ Lawyer','You will fight for justice!'],['💼 CEO','You will lead a big company!']],improve:'<b>🌱 How to Improve</b><p>✅ Write down one business idea<br>✅ Learn to save your pocket money<br>✅ Practise explaining your idea in 1 minute!</p>'}
+  };
+  let r=map[top];
+  document.getElementById('home').style.display='none';document.getElementById('quizPage').style.display='none';document.getElementById('resultPage').style.display='block';
+  document.getElementById('rEmoji').innerText=r.emoji;document.getElementById('rTitle').innerText=r.title;document.getElementById('rDesc').innerText=r.desc;
+  document.getElementById('rTags').innerHTML=r.tags.map(t=>'<span class="tag">'+t+'</span>').join('');
+  document.getElementById('rCareers').innerHTML=r.careers.map(c=>'<div class="careerBox"><b>'+c[0]+'</b><p>'+c[1]+'</p></div>').join('');
+  document.getElementById('rImprove').innerHTML='<div class="improveBox">'+r.improve+'</div>';
+}
+</script>
+</body>
+</html>
