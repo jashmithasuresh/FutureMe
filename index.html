@@ -1,166 +1,136 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FutureMe - Deep Mind Quiz</title>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FutureMe 2.0 ✨</title>
 <style>
-*{box-sizing:border-box;font-family:'Segoe UI',sans-serif}
-body{margin:0;background:#0f0f1a;color:white;display:flex;justify-content:center;padding:18px}
-.card{max-width:680px;width:100%;background:#1a1a2e;padding:26px;border-radius:20px}
-h1{text-align:center;color:#a78bfa} h1 span{color:#f472b6}
-.sub{text-align:center;color:#bbb}
-input[type="text"],input[type="number"]{width:100%;padding:12px;border-radius:10px;border:none;margin:8px 0;background:#2a2a44;color:white}
-.q{background:#252545;padding:16px;border-radius:14px;margin:16px 0}
-.q h3{margin:0 0 10px;font-size:16px}
-label{display:block;background:#33335c;padding:10px;border-radius:10px;margin:6px 0;cursor:pointer;font-size:14px}
-button{width:100%;padding:14px;border:none;border-radius:12px;background:linear-gradient(90deg,#a78bfa,#f472b6);color:white;font-weight:bold;font-size:16px;cursor:pointer;margin-top:10px}
-#result{display:none}
-.bar{height:10px;background:#333;border-radius:10px;overflow:hidden;margin:6px 0 12px}
-.fill{height:100%;background:linear-gradient(90deg,#a78bfa,#f472b6)}
-.tag{display:inline-block;background:#33335c;padding:6px 12px;border-radius:20px;margin:4px;font-size:13px}
-.box{background:#252545;padding:16px;border-radius:14px;margin:12px 0}
-.box h3{margin-top:0;color:#a78bfa}
-a.link{display:block;background:#fff;color:#111;padding:10px;border-radius:10px;margin:8px 0;text-decoration:none;font-weight:bold;text-align:center}
-a.link small{font-weight:normal;color:#555}
-ul{padding-left:18px;line-height:1.7;font-size:14px}
-</style>
-</head>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,sans-serif;background:#fff5f8;color:#222;padding:16px}
+h1{text-align:center;font-size:34px}h1 span{color:#ff4d8d}.sub{text-align:center;color:#666;margin-top:-10px}
+.card{background:#fff;border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 8px 25px rgba(0,0,0,.08)}
+button{width:100%;padding:16px;border:0;border-radius:16px;font-size:16px;font-weight:800;margin-top:12px;cursor:pointer}
+.pink{background:#ff4d8d;color:#fff}.purple{background:#8b5cf6;color:#fff}.blue{background:#3b82f6;color:#fff}.green{background:#22c55e;color:#fff}.orange{background:#f97316;color:#fff}.grey{background:#eee;color:#333}.yellow{background:#facc15;color:#222}
+input,select{width:100%;padding:13px;border-radius:12px;border:2px solid #eee;margin-top:8px;font-size:15px}
+.opt{background:#f8f8f8;border:2px solid #eee;padding:13px;border-radius:13px;margin-top:9px;cursor:pointer}
+.opt:active{border-color:#ff4d8d;background:#fff0f5}
+.badge{display:inline-block;background:#ffe4ef;color:#ff4d8d;padding:6px 11px;border-radius:20px;font-size:12px;font-weight:700;margin:3px}
+.topic{background:#f9f9f9;border-radius:14px;padding:12px;margin-top:10px}
+.small{font-size:13px;color:#666;text-align:center}.hidden{display:none}
+.hero{background:linear-gradient(135deg,#ff4d8d,#8b5cf6);color:#fff;border-radius:22px;padding:22px;text-align:center}
+.hero h2{margin:0;font-size:24px;line-height:1.3}
+</style></head>
 <body>
+
+<!-- HOME PAGE -->
+<div id="home">
+<h1>Future<span>Me</span> ✨</h1><p class="sub">Discover Your Future • Learn • Grow</p>
+
+<div class="hero">
+<h2>✨ What Will You Become? ✨</h2>
+<p>Take the quiz and see which career chooses YOU!</p>
+<button class="yellow" onclick="showSection('quizmode')">🔮 TAKE QUIZ AND SEE WHICH CAREER CHOOSES YOU</button>
+</div>
+
 <div class="card">
-<div id="quiz">
-<h1>Future<span>Me</span> 🧠</h1>
-<p class="sub">10 deep psychological questions. Pick MORE THAN ONE. Be honest!</p>
-<input id="name" type="text" placeholder="Your name">
-<input id="age" type="number" placeholder="Your age">
-
-<div class="q"><h3>1. When you are stressed, what do you REALLY do?</h3>
-<label><input type="checkbox" data-cat="thinker"> Overthink everything alone</label>
-<label><input type="checkbox" data-cat="leader"> Talk to someone immediately</label>
-<label><input type="checkbox" data-cat="creator"> Distract myself with phone / music / food</label>
-<label><input type="checkbox" data-cat="achiever"> Become quiet and shut down</label>
-<label><input type="checkbox" data-cat="achiever"> Work even harder to forget it</label>
-<label><input type="checkbox"> Any other...</label><input type="text" placeholder="Type your own..."></div>
-
-<div class="q"><h3>2. When you have to make a big life decision, what controls you most?</h3>
-<label><input type="checkbox" data-cat="thinker"> Logic and facts</label>
-<label><input type="checkbox" data-cat="creator"> My gut feeling / intuition</label>
-<label><input type="checkbox" data-cat="leader"> What others will think</label>
-<label><input type="checkbox" data-cat="achiever"> Fear of failing</label>
-<label><input type="checkbox" data-cat="creator"> Excitement for something new</label>
-<label><input type="checkbox"> Any other...</label><input type="text" placeholder="Type your own..."></div>
-
-<div class="q"><h3>3. In a group, who are you honestly?</h3>
-<label><input type="checkbox" data-cat="leader"> The leader who takes charge</label>
-<label><input type="checkbox" data-cat="creator"> The funny one who lightens mood</label>
-<label><input type="checkbox" data-cat="thinker"> The quiet observer who notices everything</label>
-<label><input type="checkbox" data-cat="leader"> The peacemaker who fixes fights</label>
-<label><input type="checkbox" data-cat="thinker"> The one who feels left out</label>
-<label><input type="checkbox"> Any other...</label><input type="text" placeholder="Type your own..."></div>
-
-<div class="q"><h3>4. What hurts you the most?</h3>
-<label><input type="checkbox" data-cat="leader"> Being ignored / not valued</label>
-<label><input type="checkbox" data-cat="thinker"> Being misunderstood</label>
-<label><input type="checkbox" data-cat="achiever"> Being compared to others</label>
-<label><input type="checkbox" data-cat="leader"> Losing someone close</label>
-<label><input type="checkbox" data-cat="achiever"> Feeling like I'm not good enough</label>
-<label><input type="checkbox"> Any other...</label><input type="text" placeholder="Type your own..."></div>
-
-<div class="q"><h3>5. What is your relationship with failure?</h3>
-<label><input type="checkbox" data-cat="thinker"> It destroys my confidence for days</label>
-<label><input type="checkbox" data-cat="achiever"> It motivates me to prove myself</label>
-<label><input type="checkbox" data-cat="creator"> I pretend I don't care but I do</label>
-<label><input type="checkbox" data-cat="thinker"> I learn and move on fast</label>
-<label><input type="checkbox" data-cat="achiever"> I avoid trying so I don't fail</label>
-<label><input type="checkbox"> Any other...</label><input type="text" placeholder="Type your own..."></div>
-
-<div class="q"><h3>6. When you imagine your future, what scares you most?</h3>
-<label><input type="checkbox" data-cat="thinker"> Choosing the wrong career</label>
-<label><input type="checkbox" data-cat="leader"> Being alone</label>
-<label><input type="checkbox" data-cat="leader"> Not making my parents proud</label>
-<label><input type="checkbox" data-cat="achiever"> Wasting my potential</label>
-<label><input type="checkbox" data-cat="creator"> Being stuck in a boring life</label>
-<label><input type="checkbox"> Any other...</label><input type="text" placeholder="Type your own..."></div>
-
-<div class="q"><h3>7. How do you recharge after a bad day?</h3>
-<label><input type="checkbox" data-cat="thinker"> Alone time + music / sleep</label>
-<label><input type="checkbox" data-cat="leader"> Talking / venting to a close person</label>
-<label><input type="checkbox" data-cat="creator"> Going out / doing something fun</label>
-<label><input type="checkbox" data-cat="thinker"> Crying and then resetting</label>
-<label><input type="checkbox" data-cat="creator"> Scrolling / gaming for hours</label>
-<label><input type="checkbox"> Any other...</label><input type="text" placeholder="Type your own..."></div>
-
-<div class="q"><h3>8. What kind of validation do you secretly want?</h3>
-<label><input type="checkbox" data-cat="thinker"> To be seen as smart / talented</label>
-<label><input type="checkbox" data-cat="leader"> To be seen as kind / lovable</label>
-<label><input type="checkbox" data-cat="achiever"> To be seen as strong / independent</label>
-<label><input type="checkbox" data-cat="achiever"> To be seen as successful / rich</label>
-<label><input type="checkbox" data-cat="thinker"> I don't need validation - I validate myself</label>
-<label><input type="checkbox"> Any other...</label><input type="text" placeholder="Type your own..."></div>
-
-<div class="q"><h3>9. If you could change ONE thing about yourself?</h3>
-<label><input type="checkbox" data-cat="thinker"> My overthinking</label>
-<label><input type="checkbox" data-cat="achiever"> My laziness / procrastination</label>
-<label><input type="checkbox" data-cat="leader"> My fear of speaking up</label>
-<label><input type="checkbox" data-cat="creator"> My anger / sensitivity</label>
-<label><input type="checkbox" data-cat="leader"> My habit of pleasing everyone</label>
-<label><input type="checkbox"> Any other...</label><input type="text" placeholder="Type your own..."></div>
-
-<div class="q"><h3>10. What does SUCCESS mean to YOU?</h3>
-<label><input type="checkbox" data-cat="creator"> Freedom to do what I love</label>
-<label><input type="checkbox" data-cat="achiever"> Money + comfort + luxury</label>
-<label><input type="checkbox" data-cat="leader"> Making my family proud</label>
-<label><input type="checkbox" data-cat="leader"> Helping / inspiring others</label>
-<label><input type="checkbox" data-cat="thinker"> Peace of mind, no pressure</label>
-<label><input type="checkbox"> Any other...</label><input type="text" placeholder="Type your own..."></div>
-
-<button onclick="finish()">Reveal My Future Self ✨</button>
+<h3>🏠 Home Menu</h3>
+<button class="purple" onclick="showSection('quizmode')">🎮 QUIZ MODE</button>
+<button class="orange" onclick="showSection('subjects')">📚 SUBJECT HUB — 120+ Topics</button>
+<button class="green" onclick="showSection('resultsPage')">🏆 MY RESULTS</button>
+<button class="blue" onclick="showSection('about')">💖 ABOUT FutureMe</button>
+</div>
+<p class="small">Made with 💖 by Jashmitha</p>
 </div>
 
-<div id="result">
-<h1 id="rTitle" style="text-align:center"></h1>
-<p id="rDesc" style="text-align:center;color:#ddd"></p>
-<div id="rBars"></div>
-<div class="box"><h3>💼 Careers That Suit You</h3><div id="rCareers"></div></div>
-<div class="box"><h3>🗺️ Your Roadmap From Age <span id="rAge"></span></h3><ul id="rRoadmap"></ul></div>
-<div class="box"><h3>🎥 Watch & Learn - Free Tutorials</h3><div id="rVideos"></div></div>
-<div class="box"><h3>🌱 What To Improve Now</h3><ul id="rImprove"></ul></div>
-<button onclick="location.reload()">Retake Quiz ↻</button>
-</div>
-</div>
+<!-- QUIZ MODE PAGE -->
+<div id="quizmode" class="hidden">
+<div class="card"><h2>🎮 QUIZ MODE</h2><p class="small">Choose a quiz to play!</p>
+<button class="pink" onclick="startQuiz('career')">🔮 Future Career Quiz</button>
+<button class="purple" onclick="startQuiz('friend')">❤️ Friendship Quiz</button>
+<button class="blue" onclick="startQuiz('love')">💕 Crush Quiz — Just For Fun</button>
+<button class="green" onclick="startQuiz('person')">🧠 Personality Quiz</button>
+<button class="grey" onclick="goHome()">⬅ BACK TO HOME</button>
+</div></div>
+
+<!-- SUBJECTS PAGE -->
+<div id="subjects" class="hidden">
+<div class="card"><h2>📚 SUBJECT HUB</h2><p>Select your weak subject and improve it!</p>
+<select id="subj"><option value="Maths">📐 Maths</option><option value="Science">🔬 Science</option><option value="English">📖 English</option></select>
+<select id="cls"><option>Class 5</option><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option></select>
+<button class="orange" onclick="showTopics()">SHOW MY TOPICS ✨</button>
+<div id="topics"></div>
+<button class="grey" onclick="goHome()">⬅ BACK TO HOME</button>
+</div></div>
+
+<!-- RESULTS PAGE -->
+<div id="resultsPage" class="hidden">
+<div class="card"><h2>🏆 MY RESULTS</h2><div id="saved"></div>
+<button class="grey" onclick="clearSaved()">Clear History</button>
+<button class="grey" onclick="goHome()">⬅ BACK TO HOME</button>
+</div></div>
+
+<!-- ABOUT PAGE -->
+<div id="about" class="hidden">
+<div class="card"><h2>💖 ABOUT FutureMe</h2><p style="line-height:1.6">FutureMe helps kids discover their future career with fun quizzes, learn weak subjects with 120+ topics, and grow every day!<br><br>• Play a new quiz every day<br>• Improve Maths, Science & English<br>• Save & share your results</p>
+<button class="grey" onclick="goHome()">⬅ BACK TO HOME</button>
+</div></div>
+
+<!-- QUIZ PLAY PAGE -->
+<div id="quiz" class="hidden"><div class="card">
+<h2 id="qTitle"></h2><p id="qText" style="font-size:18px;font-weight:700"></p><p class="small" id="qCount"></p><div id="opts"></div>
+<button class="grey" onclick="goHome()">⬅ BACK TO HOME</button></div></div>
+
+<!-- RESULT PAGE -->
+<div id="result" class="hidden"><div class="card">
+<h2>🎉 Your Result!</h2><p id="rText" style="font-size:17px;line-height:1.6"></p>
+<div id="rCareers"></div><div id="rVideos"></div>
+<button class="green" onclick="shareResult()">📲 Share on WhatsApp</button>
+<button class="pink" onclick="goHome()">🔁 Play Again</button>
+<button class="purple" onclick="showSection('subjects')">📚 Improve My Weak Subject</button>
+</div></div>
 
 <script>
 const DATA={
-thinker:{title:"The Deep Thinker 🧠",desc:"You feel deeply, think deeply and notice what others miss. Your brain is your superpower. You need a career where thinking, solving and creating matters.",careers:["Psychologist / Counsellor","Data Scientist / Researcher","Writer / Author","Doctor / Scientist"],videos:["How to become a psychologist","Data science for beginners","How to improve focus and memory"],improve:["Write 5 mins daily - your thoughts become ideas","Learn 1 new skill every month","Don't overthink - take 1 small action daily"]},
-achiever:{title:"The Quiet Achiever 🔥",desc:"You work in silence and shock everyone later. You are disciplined and hungry for success. Your future self wins by consistency, not noise.",careers:["Entrepreneur / Business Owner","Engineer / Architect","Chartered Accountant / Finance","Athlete / IAS / IPS"],videos:["How to be disciplined every day","How to start a business as a student","Study motivation for students"],improve:["Make a daily routine and follow it 80% - not 100%","Set 1 weekly goal, not 10 goals","Celebrate small wins - don't wait for big wins"]},
-leader:{title:"The Heart Leader ❤️",desc:"People feel safe around you. You lead with heart, not ego. You are made to inspire, teach and bring people together.",careers:["Teacher / Professor","Doctor / Nurse","Social Worker / NGO Leader","Manager / Team Leader"],videos:["How to improve communication skills","How to become a confident speaker","Leadership skills for students"],improve:["Speak up once in every class / group","Help one person every day","Learn to say NO - leaders protect their energy"]},
-creator:{title:"The Fearless Creator 🎨",desc:"You are NOT made for a boring 9-to-5 life. You need freedom, expression and adventure. You will build something of your own.",careers:["Content Creator / YouTuber","Designer / Artist / Fashion Designer","Filmmaker / Photographer","Game Designer / Animator"],videos:["How to start YouTube as a beginner","Graphic design for beginners","How to be creative every day"],improve:["Post 1 creation every week - don't wait for perfect","Learn editing / design 30 mins daily","Copy your idols first, then find your own style"]}
+career:{title:"🔮 Future Career Quiz",qs:[
+["What do you love doing in your free time?","Drawing / Creating","Helping Others / Talking","Solving Puzzles / Games","Exploring Nature / Experiments"],
+["What is your favourite subject?","Art / English","Maths / Science","Maths / Computer","Science / Social"],
+["If you got a superpower, what would you choose?","Create Anything","Heal Anyone","Super Smart Brain","Talk to Animals"],
+["What do your friends say about you?","Creative","Kind & Helpful","Smart / Logical","Curious"],
+["How do you want your future to be?","Famous Creator","Help Many People","Rich Innovator","Discover New Things"],
+["If you get a project, what will you do?","Design it beautifully","Lead the team","Plan and build it","Research it"],
+["What do you love watching?","Art / Movies","Vlogs / People Stories","Tech / Space Videos","Nature / Animals"],
+["What is your dream day?","Creating in a studio","Helping in hospital / school","Building in a lab / office","Outdoor adventure"]],
+results:["🎨 Creative Star — Game Designer, Artist, YouTuber, Architect, Fashion Designer","💖 Heart Hero — Doctor, Teacher, Counsellor, Nurse, Social Worker","🧠 Logic Genius — Engineer, Scientist, Coder, Data Scientist, Doctor","🔬 Explorer — Scientist, Vet, Wildlife Expert, Astronaut, Researcher"]},
+friend:{title:"❤️ Friendship Quiz",qs:[
+["Your friend is sad. What will you do?","Hug and listen","Tell a joke to make them laugh","Give advice","Stay with them"],
+["What is the best gift for a best friend?","A Gift","A Surprise","Your Time","Loyalty"],
+["In a group, you are the...","Funny One","Caring One","Planner","Listener"],
+["If you fight, what will you do?","Say sorry first","Talk and solve it","Give some time","Write a sorry letter"]],
+results:["💖 You are a Loyal Bestie! You are a treasure to your friends!","🌈 You are a Fun Bestie! Nobody gets bored with you!","🧠 You are a Wise Bestie! You have a solution for every problem!","🤗 You are a Sweet Bestie! Nobody will ever forget you!"]},
+love:{title:"💕 Crush Quiz — Just For Fun",qs:[
+["When you see your crush?","My heart beats fast","I start smiling","I feel nervous","I feel normal"],
+["When they talk to you?","Happy for the full day","Take a screenshot","Tell my friends","I blush"],
+["Perfect date?","Movie","Walk in the park","Cafe","Study together"]],
+results:["💘 Full Crush Mode ON! Your heart is full of them!","💗 Cute Crush! You like them a little, and feel a little shy!","💓 Friendly Crush! It starts with friendship!","😎 Cool Mode! No crush, but anyone can be impressed by you!"]},
+person:{title:"🧠 Personality Quiz",qs:[
+["Weekend means?","With friends","Rest at home","Learn something new","Outdoor"],
+["In a new class, you...","Talk first","Watch and then talk","Observe","Talk to teacher"],
+["When stressed, you...","Listen to music","Talk to friends","Write / Draw","Go for a walk"]],
+results:["🌟 You are a Shining Leader! Confidence + Kindness = Superpower!","🌙 You are a Calm Thinker! You think calmly and take big decisions!","🎨 You are a Creative Dreamer! Your imagination has no limit!","⚡ You are a Brave Adventurer! You are never afraid to try new things!"]}
 };
-function finish(){
-  let name=document.getElementById('name').value||"You";
-  let age=parseInt(document.getElementById('age').value)||14;
-  let scores={thinker:0,achiever:0,leader:0,creator:0};
-  document.querySelectorAll('input[type="checkbox"]:checked').forEach(c=>{
-    if(c.dataset.cat) scores[c.dataset.cat]++;
-  });
-  let top=Object.keys(scores).reduce((a,b)=>scores[a]>=scores[b]?a:b);
-  let d=DATA[top];
-  document.getElementById('quiz').style.display='none';
-  document.getElementById('result').style.display='block';
-  document.getElementById('rTitle').innerText=name+", you are "+d.title;
-  document.getElementById('rDesc').innerText=d.desc;
-  document.getElementById('rAge').innerText=age;
-  let total=Math.max(1,scores.thinker+scores.achiever+scores.leader+scores.creator);
-  document.getElementById('rBars').innerHTML=Object.keys(scores).map(k=>"<p>"+k+" "+Math.round(scores[k]/total*100)+"%</p><div class='bar'><div class='fill' style='width:"+Math.round(scores[k]/total*100)+"%'></div></div>").join('');
-  document.getElementById('rCareers').innerHTML=d.careers.map(c=>"<span class='tag'>"+c+"</span>").join('');
-  let roadmap="";
-  if(age<13){roadmap="<li>Now - Explore! Try drawing, coding, speaking, sports - find what you LOVE</li><li>Age 13-15 - Pick 1 skill and learn basics on YouTube daily 20 mins</li><li>Age 16+ - Build small projects and show them to the world</li>";}
-  else if(age<17){roadmap="<li>Now (Age "+age+") - Learn basics of your career on YouTube - 30 mins daily</li><li>Next 1 Year - Do 1 small project / internship / competition</li><li>Age 18+ - Choose subjects / college that support this career</li>";}
-  else{roadmap="<li>Now (Age "+age+") - Learn the main skill for your career - take a free online course</li><li>Next 6 Months - Build a portfolio - 3 projects to show</li><li>Next 1 Year - Internship / freelance / apply - real experience beats marks</li>";}
-  document.getElementById('rRoadmap').innerHTML=roadmap;
-  document.getElementById('rVideos').innerHTML=d.videos.map(v=>"<a class='link' target='_blank' href='https://www.youtube.com/results?search_query="+encodeURIComponent(v)+"'>▶ "+v+"<br><small>Watch on YouTube</small></a>").join('');
-  document.getElementById('rImprove').innerHTML=d.improve.map(i=>"<li>"+i+"</li>").join('');
-}
-</script>
-</body>
-</html>
+let mode="",qi=0,score=0,day=new Date().toDateString();
+function hideAll(){['home','quizmode','subjects','resultsPage','about','quiz','result'].forEach(id=>document.getElementById(id).classList.add('hidden'));}
+function showSection(id){hideAll();document.getElementById(id).classList.remove('hidden');if(id==='resultsPage')loadSaved();}
+function goHome(){hideAll();document.getElementById('home').classList.remove('hidden');loadSaved();}
+function startQuiz(m){mode=m;qi=0;score=0;hideAll();document.getElementById('quiz').classList.remove('hidden');document.getElementById('qTitle').innerText=DATA[m].title;showQ();}
+function showQ(){let q=DATA[mode].qs[qi];document.getElementById('qCount').innerText="Question "+(qi+1)+" / "+DATA[mode].qs.length;document.getElementById('qText').innerText=q[0];let h="";q.slice(1).forEach((o,i)=>{h+=`<div class="opt" onclick="answer(${i})">${o}</div>`});document.getElementById('opts').innerHTML=h;}
+function answer(i){score+=i;qi++;if(qi<DATA[mode].qs.length)showQ();else showResult();}
+function showResult(){hideAll();document.getElementById('result').classList.remove('hidden');let r=DATA[mode].results[score%DATA[mode].results.length];document.getElementById('rText').innerText=r;let saved=JSON.parse(localStorage.getItem('fm')||'[]');saved.unshift({date:day,quiz:DATA[mode].title,result:r});localStorage.setItem('fm',JSON.stringify(saved.slice(0,10)));loadSaved();
+if(mode==='career'){document.getElementById('rCareers').innerHTML="<h3>🚀 Careers That Suit You</h3><span class='badge'>Game Designer</span><span class='badge'>Doctor</span><span class='badge'>Engineer</span><span class='badge'>Artist</span><span class='badge'>Teacher</span><span class='badge'>Scientist</span>";document.getElementById('rVideos').innerHTML="<h3>🎬 Watch & Learn</h3><a href='https://www.youtube.com/results?search_query=careers+for+kids+future+jobs' target='_blank'>▶ Careers for Kids Video</a><br><a href='https://www.youtube.com/results?search_query=how+to+become+game+designer+kids' target='_blank'>▶ How to Become a Game Designer</a>";}else{document.getElementById('rCareers').innerHTML="";document.getElementById('rVideos').innerHTML="";}}
+function shareResult(){let t=document.getElementById('rText').innerText;window.open('https://wa.me/?text='+encodeURIComponent('My FutureMe Result: '+t+' ✨ Try: https://jashmithasuresh.github.io/FutureMe/'));}
+function loadSaved(){let s=JSON.parse(localStorage.getItem('fm')||'[]');document.getElementById('saved').innerHTML=s.length?s.map(x=>`<div class='topic'><b>${x.quiz}</b><p>${x.result}</p><p>${x.date}</p></div>`).join(''):"<p class='small'>No results yet — play a quiz!</p>";}
+function clearSaved(){localStorage.removeItem('fm');loadSaved();}
+const TOPICS={
+Maths:["Numbers & Place Value","Addition & Subtraction Tricks","Multiplication Tables 1-20","Division & Remainders","Fractions - Easy Way","Decimals","Percentages","Ratio & Proportion","Integers - Positive & Negative","Algebra Basics","Simple Equations","Exponents & Powers","Square & Square Roots","Cube & Cube Roots","Geometry - Angles","Triangles","Circles","Area & Perimeter","Volume & Surface Area","Data & Graphs","Probability Basics","Profit & Loss","Simple Interest","Compound Interest","Speed Time Distance","LCM & HCF","Prime Numbers","Factors & Multiples","Patterns & Sequences","Integers in Real Life","Linear Equations","Coordinate Geometry","Mensuration","Statistics","Sets & Venn Diagrams","Real Numbers","Polynomials","Quadratic Equations","Trigonometry Intro","Construction"],
+Science:["Living Things & Habitat","Plants & Photosynthesis","Human Body Systems","Digestive System","Circulatory System","Respiratory System","Nervous System","Bones & Muscles","Food & Nutrition","Vitamins & Deficiency","Water Cycle","Air & Atmosphere","Weather & Climate","Solar System","Earth & Moon","Day & Night & Seasons","Force & Motion","Friction","Gravity","Light & Shadows","Reflection & Mirrors","Sound & Vibration","Electricity Basics","Magnets","Heat & Temperature","States of Matter","Solids Liquids Gases","Acids & Bases","Metals & Non-Metals","Chemical Reactions","Atoms & Molecules","Cells - Building Blocks","Microorganisms","Environment & Pollution","Reduce Reuse Recycle","Natural Resources","Energy - Solar & Wind","Simple Machines","Measurement","Our Universe"],
+English:["Nouns & Pronouns","Verbs & Tenses","Present Tense","Past Tense","Future Tense","Adjectives","Adverbs","Prepositions","Conjunctions","Articles - a an the","Subject Verb Agreement","Active & Passive Voice","Direct & Indirect Speech","Punctuation","Capital Letters","Synonyms","Antonyms","Homophones","Idioms & Phrases","One Word Substitution","Reading Comprehension","Story Writing","Letter Writing","Essay Writing","Diary Entry","Notice Writing","Dialogue Writing","Vocabulary Builder","Spelling Tricks","Phonics","Rhyming Words","Sentence Formation","Paragraph Writing","Comprehension Tricks","Speaking Confidence","Listening Skills","Grammar Games","Word Meanings","Prefixes & Suffixes","Root Words"]
+};
+function showTopics(){let s=document.getElementById('subj').value;let c=document.getElementById('cls').value;let h=`<h3>${s} • ${c} • ${TOPICS[s].length} Topics</h3>`;TOPICS[s].forEach((t,i)=>{h+=`<div class='topic'><b>${i+1}. ${t}</b><p>Learn + Practice + Notes</p><a href='https://www.youtube.com/results?search_query=${encodeURIComponent(t+" for "+c+" easy")}' target='_blank'>▶ Watch Video</a> &nbsp; <a href='https://www.google.com/search?q=${encodeURIComponent(t+" "+c+" notes easy")}' target='_blank'>📝 Notes</a></div>`});document.getElementById('topics').innerHTML=h;}
+loadSaved();
+</script></body></html>
