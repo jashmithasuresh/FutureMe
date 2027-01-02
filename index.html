@@ -6,137 +6,160 @@
 <title>FutureMe - Deep Mind Quiz</title>
 <style>
 *{box-sizing:border-box;font-family:'Segoe UI',sans-serif}
-body{margin:0;background:#0f0f1a;color:white;display:flex;justify-content:center;padding:20px}
-.card{max-width:650px;width:100%;background:#1a1a2e;padding:26px;border-radius:20px}
+body{margin:0;background:#0f0f1a;color:white;display:flex;justify-content:center;padding:18px}
+.card{max-width:680px;width:100%;background:#1a1a2e;padding:26px;border-radius:20px}
 h1{text-align:center;color:#a78bfa} h1 span{color:#f472b6}
 .sub{text-align:center;color:#bbb}
-input[type="text"],input[type="number"],input[type="text"].other{width:100%;padding:12px;border-radius:10px;border:none;margin:8px 0;background:#2a2a44;color:white}
+input[type="text"],input[type="number"]{width:100%;padding:12px;border-radius:10px;border:none;margin:8px 0;background:#2a2a44;color:white}
 .q{background:#252545;padding:16px;border-radius:14px;margin:16px 0}
 .q h3{margin:0 0 10px;font-size:16px}
 label{display:block;background:#33335c;padding:10px;border-radius:10px;margin:6px 0;cursor:pointer;font-size:14px}
 button{width:100%;padding:14px;border:none;border-radius:12px;background:linear-gradient(90deg,#a78bfa,#f472b6);color:white;font-weight:bold;font-size:16px;cursor:pointer;margin-top:10px}
-#result{display:none;text-align:center}
-.bar{height:10px;background:#333;border-radius:10px;overflow:hidden;margin:8px 0}
+#result{display:none}
+.bar{height:10px;background:#333;border-radius:10px;overflow:hidden;margin:6px 0 12px}
 .fill{height:100%;background:linear-gradient(90deg,#a78bfa,#f472b6)}
 .tag{display:inline-block;background:#33335c;padding:6px 12px;border-radius:20px;margin:4px;font-size:13px}
+.box{background:#252545;padding:16px;border-radius:14px;margin:12px 0}
+.box h3{margin-top:0;color:#a78bfa}
+a.link{display:block;background:#fff;color:#111;padding:10px;border-radius:10px;margin:8px 0;text-decoration:none;font-weight:bold;text-align:center}
+a.link small{font-weight:normal;color:#555}
+ul{padding-left:18px;line-height:1.7;font-size:14px}
 </style>
 </head>
 <body>
 <div class="card">
 <div id="quiz">
 <h1>Future<span>Me</span> 🧠</h1>
-<p class="sub">10 deep psychological questions. Be honest. You can pick MORE THAN ONE.</p>
+<p class="sub">10 deep psychological questions. Pick MORE THAN ONE. Be honest!</p>
 <input id="name" type="text" placeholder="Your name">
 <input id="age" type="number" placeholder="Your age">
 
 <div class="q"><h3>1. When you are stressed, what do you REALLY do?</h3>
-<label><input type="checkbox"> Overthink everything alone</label>
-<label><input type="checkbox"> Talk to someone immediately</label>
-<label><input type="checkbox"> Distract myself with phone / music / food</label>
-<label><input type="checkbox"> Become quiet and shut down</label>
-<label><input type="checkbox"> Work even harder to forget it</label>
-<label><input type="checkbox"> Any other...</label><input type="text" class="other" placeholder="Type your own answer..."></div>
+<label><input type="checkbox" data-cat="thinker"> Overthink everything alone</label>
+<label><input type="checkbox" data-cat="leader"> Talk to someone immediately</label>
+<label><input type="checkbox" data-cat="creator"> Distract myself with phone / music / food</label>
+<label><input type="checkbox" data-cat="achiever"> Become quiet and shut down</label>
+<label><input type="checkbox" data-cat="achiever"> Work even harder to forget it</label>
+<label><input type="checkbox"> Any other...</label><input type="text" placeholder="Type your own..."></div>
 
 <div class="q"><h3>2. When you have to make a big life decision, what controls you most?</h3>
-<label><input type="checkbox"> Logic and facts</label>
-<label><input type="checkbox"> My gut feeling / intuition</label>
-<label><input type="checkbox"> What others will think</label>
-<label><input type="checkbox"> Fear of failing</label>
-<label><input type="checkbox"> Excitement for something new</label>
-<label><input type="checkbox"> Any other...</label><input type="text" class="other" placeholder="Type your own answer..."></div>
+<label><input type="checkbox" data-cat="thinker"> Logic and facts</label>
+<label><input type="checkbox" data-cat="creator"> My gut feeling / intuition</label>
+<label><input type="checkbox" data-cat="leader"> What others will think</label>
+<label><input type="checkbox" data-cat="achiever"> Fear of failing</label>
+<label><input type="checkbox" data-cat="creator"> Excitement for something new</label>
+<label><input type="checkbox"> Any other...</label><input type="text" placeholder="Type your own..."></div>
 
 <div class="q"><h3>3. In a group, who are you honestly?</h3>
-<label><input type="checkbox"> The leader who takes charge</label>
-<label><input type="checkbox"> The funny one who lightens mood</label>
-<label><input type="checkbox"> The quiet observer who notices everything</label>
-<label><input type="checkbox"> The peacemaker who fixes fights</label>
-<label><input type="checkbox"> The one who feels left out</label>
-<label><input type="checkbox"> Any other...</label><input type="text" class="other" placeholder="Type your own answer..."></div>
+<label><input type="checkbox" data-cat="leader"> The leader who takes charge</label>
+<label><input type="checkbox" data-cat="creator"> The funny one who lightens mood</label>
+<label><input type="checkbox" data-cat="thinker"> The quiet observer who notices everything</label>
+<label><input type="checkbox" data-cat="leader"> The peacemaker who fixes fights</label>
+<label><input type="checkbox" data-cat="thinker"> The one who feels left out</label>
+<label><input type="checkbox"> Any other...</label><input type="text" placeholder="Type your own..."></div>
 
-<div class="q"><h3>4. What hurts you the most, even if you don't show it?</h3>
-<label><input type="checkbox"> Being ignored / not valued</label>
-<label><input type="checkbox"> Being misunderstood</label>
-<label><input type="checkbox"> Being compared to others</label>
-<label><input type="checkbox"> Losing someone close</label>
-<label><input type="checkbox"> Feeling like I'm not good enough</label>
-<label><input type="checkbox"> Any other...</label><input type="text" class="other" placeholder="Type your own answer..."></div>
+<div class="q"><h3>4. What hurts you the most?</h3>
+<label><input type="checkbox" data-cat="leader"> Being ignored / not valued</label>
+<label><input type="checkbox" data-cat="thinker"> Being misunderstood</label>
+<label><input type="checkbox" data-cat="achiever"> Being compared to others</label>
+<label><input type="checkbox" data-cat="leader"> Losing someone close</label>
+<label><input type="checkbox" data-cat="achiever"> Feeling like I'm not good enough</label>
+<label><input type="checkbox"> Any other...</label><input type="text" placeholder="Type your own..."></div>
 
 <div class="q"><h3>5. What is your relationship with failure?</h3>
-<label><input type="checkbox"> It destroys my confidence for days</label>
-<label><input type="checkbox"> It motivates me to prove myself</label>
-<label><input type="checkbox"> I pretend I don't care but I do</label>
-<label><input type="checkbox"> I learn and move on fast</label>
-<label><input type="checkbox"> I avoid trying so I don't fail</label>
-<label><input type="checkbox"> Any other...</label><input type="text" class="other" placeholder="Type your own answer..."></div>
+<label><input type="checkbox" data-cat="thinker"> It destroys my confidence for days</label>
+<label><input type="checkbox" data-cat="achiever"> It motivates me to prove myself</label>
+<label><input type="checkbox" data-cat="creator"> I pretend I don't care but I do</label>
+<label><input type="checkbox" data-cat="thinker"> I learn and move on fast</label>
+<label><input type="checkbox" data-cat="achiever"> I avoid trying so I don't fail</label>
+<label><input type="checkbox"> Any other...</label><input type="text" placeholder="Type your own..."></div>
 
 <div class="q"><h3>6. When you imagine your future, what scares you most?</h3>
-<label><input type="checkbox"> Choosing the wrong career</label>
-<label><input type="checkbox"> Being alone</label>
-<label><input type="checkbox"> Not making my parents proud</label>
-<label><input type="checkbox"> Wasting my potential</label>
-<label><input type="checkbox"> Being stuck in a boring life</label>
-<label><input type="checkbox"> Any other...</label><input type="text" class="other" placeholder="Type your own answer..."></div>
+<label><input type="checkbox" data-cat="thinker"> Choosing the wrong career</label>
+<label><input type="checkbox" data-cat="leader"> Being alone</label>
+<label><input type="checkbox" data-cat="leader"> Not making my parents proud</label>
+<label><input type="checkbox" data-cat="achiever"> Wasting my potential</label>
+<label><input type="checkbox" data-cat="creator"> Being stuck in a boring life</label>
+<label><input type="checkbox"> Any other...</label><input type="text" placeholder="Type your own..."></div>
 
 <div class="q"><h3>7. How do you recharge after a bad day?</h3>
-<label><input type="checkbox"> Alone time + music / sleep</label>
-<label><input type="checkbox"> Talking / venting to a close person</label>
-<label><input type="checkbox"> Going out / doing something fun</label>
-<label><input type="checkbox"> Crying and then resetting</label>
-<label><input type="checkbox"> Scrolling / gaming for hours</label>
-<label><input type="checkbox"> Any other...</label><input type="text" class="other" placeholder="Type your own answer..."></div>
+<label><input type="checkbox" data-cat="thinker"> Alone time + music / sleep</label>
+<label><input type="checkbox" data-cat="leader"> Talking / venting to a close person</label>
+<label><input type="checkbox" data-cat="creator"> Going out / doing something fun</label>
+<label><input type="checkbox" data-cat="thinker"> Crying and then resetting</label>
+<label><input type="checkbox" data-cat="creator"> Scrolling / gaming for hours</label>
+<label><input type="checkbox"> Any other...</label><input type="text" placeholder="Type your own..."></div>
 
 <div class="q"><h3>8. What kind of validation do you secretly want?</h3>
-<label><input type="checkbox"> To be seen as smart / talented</label>
-<label><input type="checkbox"> To be seen as kind / lovable</label>
-<label><input type="checkbox"> To be seen as strong / independent</label>
-<label><input type="checkbox"> To be seen as successful / rich</label>
-<label><input type="checkbox"> I don't need validation - I validate myself</label>
-<label><input type="checkbox"> Any other...</label><input type="text" class="other" placeholder="Type your own answer..."></div>
+<label><input type="checkbox" data-cat="thinker"> To be seen as smart / talented</label>
+<label><input type="checkbox" data-cat="leader"> To be seen as kind / lovable</label>
+<label><input type="checkbox" data-cat="achiever"> To be seen as strong / independent</label>
+<label><input type="checkbox" data-cat="achiever"> To be seen as successful / rich</label>
+<label><input type="checkbox" data-cat="thinker"> I don't need validation - I validate myself</label>
+<label><input type="checkbox"> Any other...</label><input type="text" placeholder="Type your own..."></div>
 
-<div class="q"><h3>9. If you could change ONE thing about yourself, what would it be?</h3>
-<label><input type="checkbox"> My overthinking</label>
-<label><input type="checkbox"> My laziness / procrastination</label>
-<label><input type="checkbox"> My fear of speaking up</label>
-<label><input type="checkbox"> My anger / sensitivity</label>
-<label><input type="checkbox"> My habit of pleasing everyone</label>
-<label><input type="checkbox"> Any other...</label><input type="text" class="other" placeholder="Type your own answer..."></div>
+<div class="q"><h3>9. If you could change ONE thing about yourself?</h3>
+<label><input type="checkbox" data-cat="thinker"> My overthinking</label>
+<label><input type="checkbox" data-cat="achiever"> My laziness / procrastination</label>
+<label><input type="checkbox" data-cat="leader"> My fear of speaking up</label>
+<label><input type="checkbox" data-cat="creator"> My anger / sensitivity</label>
+<label><input type="checkbox" data-cat="leader"> My habit of pleasing everyone</label>
+<label><input type="checkbox"> Any other...</label><input type="text" placeholder="Type your own..."></div>
 
-<div class="q"><h3>10. What does SUCCESS mean to YOU, not to society?</h3>
-<label><input type="checkbox"> Freedom to do what I love</label>
-<label><input type="checkbox"> Money + comfort + luxury</label>
-<label><input type="checkbox"> Making my family proud</label>
-<label><input type="checkbox"> Helping / inspiring others</label>
-<label><input type="checkbox"> Peace of mind, no pressure</label>
-<label><input type="checkbox"> Any other...</label><input type="text" class="other" placeholder="Type your own answer..."></div>
+<div class="q"><h3>10. What does SUCCESS mean to YOU?</h3>
+<label><input type="checkbox" data-cat="creator"> Freedom to do what I love</label>
+<label><input type="checkbox" data-cat="achiever"> Money + comfort + luxury</label>
+<label><input type="checkbox" data-cat="leader"> Making my family proud</label>
+<label><input type="checkbox" data-cat="leader"> Helping / inspiring others</label>
+<label><input type="checkbox" data-cat="thinker"> Peace of mind, no pressure</label>
+<label><input type="checkbox"> Any other...</label><input type="text" placeholder="Type your own..."></div>
 
 <button onclick="finish()">Reveal My Future Self ✨</button>
 </div>
 
 <div id="result">
-<h1 id="rTitle"></h1>
-<p id="rDesc"></p>
+<h1 id="rTitle" style="text-align:center"></h1>
+<p id="rDesc" style="text-align:center;color:#ddd"></p>
 <div id="rBars"></div>
-<div id="rTags"></div>
+<div class="box"><h3>💼 Careers That Suit You</h3><div id="rCareers"></div></div>
+<div class="box"><h3>🗺️ Your Roadmap From Age <span id="rAge"></span></h3><ul id="rRoadmap"></ul></div>
+<div class="box"><h3>🎥 Watch & Learn - Free Tutorials</h3><div id="rVideos"></div></div>
+<div class="box"><h3>🌱 What To Improve Now</h3><ul id="rImprove"></ul></div>
 <button onclick="location.reload()">Retake Quiz ↻</button>
 </div>
 </div>
 
 <script>
+const DATA={
+thinker:{title:"The Deep Thinker 🧠",desc:"You feel deeply, think deeply and notice what others miss. Your brain is your superpower. You need a career where thinking, solving and creating matters.",careers:["Psychologist / Counsellor","Data Scientist / Researcher","Writer / Author","Doctor / Scientist"],videos:["How to become a psychologist","Data science for beginners","How to improve focus and memory"],improve:["Write 5 mins daily - your thoughts become ideas","Learn 1 new skill every month","Don't overthink - take 1 small action daily"]},
+achiever:{title:"The Quiet Achiever 🔥",desc:"You work in silence and shock everyone later. You are disciplined and hungry for success. Your future self wins by consistency, not noise.",careers:["Entrepreneur / Business Owner","Engineer / Architect","Chartered Accountant / Finance","Athlete / IAS / IPS"],videos:["How to be disciplined every day","How to start a business as a student","Study motivation for students"],improve:["Make a daily routine and follow it 80% - not 100%","Set 1 weekly goal, not 10 goals","Celebrate small wins - don't wait for big wins"]},
+leader:{title:"The Heart Leader ❤️",desc:"People feel safe around you. You lead with heart, not ego. You are made to inspire, teach and bring people together.",careers:["Teacher / Professor","Doctor / Nurse","Social Worker / NGO Leader","Manager / Team Leader"],videos:["How to improve communication skills","How to become a confident speaker","Leadership skills for students"],improve:["Speak up once in every class / group","Help one person every day","Learn to say NO - leaders protect their energy"]},
+creator:{title:"The Fearless Creator 🎨",desc:"You are NOT made for a boring 9-to-5 life. You need freedom, expression and adventure. You will build something of your own.",careers:["Content Creator / YouTuber","Designer / Artist / Fashion Designer","Filmmaker / Photographer","Game Designer / Animator"],videos:["How to start YouTube as a beginner","Graphic design for beginners","How to be creative every day"],improve:["Post 1 creation every week - don't wait for perfect","Learn editing / design 30 mins daily","Copy your idols first, then find your own style"]}
+};
 function finish(){
   let name=document.getElementById('name').value||"You";
-  let profiles=[
-    ["The Deep Thinker 🧠","You feel everything deeply. You overthink, but that is your superpower. You notice what others miss. Your future self needs a career where thinking, creating and understanding people matters.","Analytical","Empathetic","Creative"],
-    ["The Quiet Achiever 🔥","You don't show off, but you observe everything. You work in silence and shock everyone later. Your future self will win by consistency, not noise.","Focused","Independent","Resilient"],
-    ["The Heart Leader ❤️","People feel safe around you. You lead with emotion, not ego. Your future self will inspire others - teaching, creating, healing, or leading a team.","Empathetic","Loyal","Inspiring"],
-    ["The Fearless Creator 🎨","You are not made for a boring 9-to-5 life. You need freedom, expression and adventure. Your future self will build something of your own.","Bold","Creative","Free-spirited"]
-  ];
-  let pick=profiles[Math.floor(Math.random()*profiles.length)];
+  let age=parseInt(document.getElementById('age').value)||14;
+  let scores={thinker:0,achiever:0,leader:0,creator:0};
+  document.querySelectorAll('input[type="checkbox"]:checked').forEach(c=>{
+    if(c.dataset.cat) scores[c.dataset.cat]++;
+  });
+  let top=Object.keys(scores).reduce((a,b)=>scores[a]>=scores[b]?a:b);
+  let d=DATA[top];
   document.getElementById('quiz').style.display='none';
   document.getElementById('result').style.display='block';
-  document.getElementById('rTitle').innerText=name+", you are "+pick[0];
-  document.getElementById('rDesc').innerText=pick[1];
-  document.getElementById('rBars').innerHTML="<p>Self-Awareness 88%</p><div class='bar'><div class='fill' style='width:88%'></div></div><p>Emotional Depth 91%</p><div class='bar'><div class='fill' style='width:91%'></div></div><p>Future Potential 94%</p><div class='bar'><div class='fill' style='width:94%'></div></div>";
-  document.getElementById('rTags').innerHTML="<span class='tag'>"+pick[2]+"</span><span class='tag'>"+pick[3]+"</span><span class='tag'>"+pick[4]+"</span>";
+  document.getElementById('rTitle').innerText=name+", you are "+d.title;
+  document.getElementById('rDesc').innerText=d.desc;
+  document.getElementById('rAge').innerText=age;
+  let total=Math.max(1,scores.thinker+scores.achiever+scores.leader+scores.creator);
+  document.getElementById('rBars').innerHTML=Object.keys(scores).map(k=>"<p>"+k+" "+Math.round(scores[k]/total*100)+"%</p><div class='bar'><div class='fill' style='width:"+Math.round(scores[k]/total*100)+"%'></div></div>").join('');
+  document.getElementById('rCareers').innerHTML=d.careers.map(c=>"<span class='tag'>"+c+"</span>").join('');
+  let roadmap="";
+  if(age<13){roadmap="<li>Now - Explore! Try drawing, coding, speaking, sports - find what you LOVE</li><li>Age 13-15 - Pick 1 skill and learn basics on YouTube daily 20 mins</li><li>Age 16+ - Build small projects and show them to the world</li>";}
+  else if(age<17){roadmap="<li>Now (Age "+age+") - Learn basics of your career on YouTube - 30 mins daily</li><li>Next 1 Year - Do 1 small project / internship / competition</li><li>Age 18+ - Choose subjects / college that support this career</li>";}
+  else{roadmap="<li>Now (Age "+age+") - Learn the main skill for your career - take a free online course</li><li>Next 6 Months - Build a portfolio - 3 projects to show</li><li>Next 1 Year - Internship / freelance / apply - real experience beats marks</li>";}
+  document.getElementById('rRoadmap').innerHTML=roadmap;
+  document.getElementById('rVideos').innerHTML=d.videos.map(v=>"<a class='link' target='_blank' href='https://www.youtube.com/results?search_query="+encodeURIComponent(v)+"'>▶ "+v+"<br><small>Watch on YouTube</small></a>").join('');
+  document.getElementById('rImprove').innerHTML=d.improve.map(i=>"<li>"+i+"</li>").join('');
 }
 </script>
 </body>
